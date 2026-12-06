@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { createMockResponse } from '../shared/mockAgent.mjs';
+import documentsRouter from './documents.js';
 
 dotenv.config({ quiet: true });
 
@@ -226,6 +227,8 @@ app.get('/api/runtime', (_req, res) => {
     previewPort: 4173,
   });
 });
+
+app.use('/api/documents', documentsRouter);
 
 app.use('/api', (req, res) => {
   return apiError(res, 404, 'NOT_FOUND', `接口不存在：${req.method} ${req.path}`, null, false);

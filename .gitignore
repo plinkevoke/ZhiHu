@@ -12,3 +12,4 @@ Thumbs.db
 .vite/
 coverage/
 screenshots/*.tmp.png
+server/data/
