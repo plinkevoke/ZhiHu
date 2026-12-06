@@ -343,13 +343,12 @@ API_PORT=3001 npm start
 
 ### GitHub Pages
 
-仓库已带 `.github/workflows/deploy-pages.yml`：
+仓库已带 `.github/workflows/deploy-pages.yml`，首次运行会自动启用 Pages：
 
 1. 推送 `main`；
-2. 打开仓库 **Settings → Pages**；
-3. Source 选择 **GitHub Actions**；
-4. 等待 Actions 完成；
-5. 访问 Pages 地址。
+2. 打开仓库 **Actions**，等待 `Deploy demo to GitHub Pages` 完成；
+3. 若组织策略阻止自动启用，再到 **Settings → Pages**，Source 选择 **GitHub Actions** 后重新运行；
+4. 访问 Actions 输出中的 Pages 地址。
 
 构建时自动设置仓库子路径，并开启 `VITE_ALLOW_LOCAL_MOCK=true`，所以即使没有后端，公开链接也能完整操作。
 

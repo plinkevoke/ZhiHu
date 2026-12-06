@@ -219,7 +219,7 @@ BFF 会自动托管 `dist/`，页面和 `/api` 同源，无 CORS 问题。
 
 ### GitHub Pages（纯前端公开演示）
 
-仓库附带 `.github/workflows/deploy-pages.yml`，推送到 `main` 后在 **Settings → Pages → Source** 选择 **GitHub Actions**。构建时：
+仓库附带 `.github/workflows/deploy-pages.yml`，推送到 `main` 后会自动构建并尝试启用 Pages；若组织策略阻止自动启用，再到 **Settings → Pages → Source** 选择 **GitHub Actions**。构建时：
 
 - `VITE_ALLOW_LOCAL_MOCK=true`：API 不可达时自动使用浏览器 Mock，公开链接仍可完整交互；
 - `VITE_BASE_PATH` 自动按仓库名设置；
