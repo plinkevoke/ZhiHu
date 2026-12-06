@@ -19,7 +19,7 @@
 | BFF | `POST /api/zhihu-assist`、校验、CORS、健康检查、静态托管 |
 | 测试 | 单元测试 4 项、接口 smoke 14 项、GitHub Actions CI |
 | 真实知乎能力 | 尚未接入，当前全部为 Mock |
-| 公开访问 | 仓库已公开；Pages 尚未启用；公网 BFF 尚未部署 |
+| 公开访问 | 前端 Pages 已上线：<https://plinkevoke.github.io/ZhiHu/>；公网 BFF 尚未部署（当前为浏览器本地 Mock） |
 
 **main 是稳定展示基线。** 新功能一律从 `main` 开分支，不在 main 直接开发。
 
@@ -498,18 +498,18 @@ PR 描述必须包含：
 | 文档持久化 | crysis | ⬜ | 当前 localStorage 可用 | `POST/GET/PUT /api/documents`、数据库 |
 | 服务端 PDF | crysis | ⬜ | 浏览器打印视图已完成 | `POST /api/documents/:id/export` |
 | 登录 / 限流 | crysis | ⬜ | — | 鉴权、配额、滥用保护 |
-| 公网部署 | crysis / Plinkevoke | 🟡 | GitHub 仓库已公开；Pages workflow 已配置 | Pages 启用、公网 BFF、域名、CORS |
+| 公网部署 | crysis / Plinkevoke | 🟡 | 前端 GitHub Pages 已上线，push 自动部署；CI 已通过 | 公网 BFF、正式域名、CORS |
 | 测试与 CI | Plinkevoke | ✅ | 4 项单测、14 项 smoke、GitHub Actions CI | 真实 Agent 回归用例、E2E |
 | 产品 PRD / 验收 | 产品负责 | 🟡 | README、演示脚本、验收清单雏形 | `PRODUCT.md`、正式验收表 |
 | 路演 PPT / 视频 | 唐一然 | 🟡 | 3 分钟脚本 | PPT、讲稿、备用视频、答辩问答 |
-| 文档 | Plinkevoke | ✅ | README、TUTORIAL、PORTS、API、DEMO_SCRIPT | 随功能更新 |
+| 文档 | Plinkevoke | ✅ | README、TUTORIAL、HANDOFF、PORTS、API、DEMO_SCRIPT | 随功能更新 |
 
 ### 总体判断
 
 - **可演示闭环：已完成**，现场可以完整走通 Mock 流程；
 - **真实知乎能力：未完成**，Weslie 接入后前端不需要重写；
 - **生产化：未完成**，文档持久化、服务端 PDF、鉴权、公网部署还在待办；
-- **公开链接：阻塞**，GitHub Pages 首次启用需要仓库管理员在 Settings 操作一次。
+- **公开链接：前端已上线**，<https://plinkevoke.github.io/ZhiHu/>；当前接的是浏览器本地 Mock，真实 BFF 尚未部署。
 
 ---
 
@@ -519,7 +519,6 @@ PR 描述必须包含：
 
 | 任务 | 负责人 | 依赖 | 完成标准 |
 | --- | --- | --- | --- |
-| 启用 GitHub Pages 并跑通部署 | crysis / 仓库管理员 | Settings → Pages 手动启用 | 公开链接可打开、可完成主流程 |
 | 真实知乎 Agent 接入 | Weslie | 知乎能力 / 凭证 | `mock:false` + 真实来源 + 3 分钟演示不翻车 |
 | 产品 PRD 与验收口径 | 产品负责 | 当前 Demo | PRD 与验收表可答辩 |
 | 路演 PPT / 备用视频 | 唐一然 | 产品口径 | 3 分钟可完整播放 |
@@ -550,7 +549,6 @@ PR 描述必须包含：
 
 | 阻塞 | 原因 | 解决人 |
 | --- | --- | --- |
-| GitHub Pages 未启用 | GitHub 不允许 workflow 用默认 token 首次创建 Pages 站点 | 仓库管理员在 Settings → Pages 选择 GitHub Actions |
 | 真实知乎 Agent 未接入 | 需要知乎能力/凭证与 Weslie 的实现 | Weslie |
 | 公网 BFF 未部署 | 需要服务器/域名/HTTPS | crysis |
 | PRD/最终答辩口径未定稿 | 需要产品负责输出 | 产品负责 |

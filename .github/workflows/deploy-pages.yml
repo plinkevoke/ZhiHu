@@ -1,8 +1,8 @@
 name: Deploy demo to GitHub Pages
 
 on:
-  # 首次需要在 Settings → Pages 手动启用 GitHub Actions；
-  # 启用后可在 Actions 中一键运行，也可恢复 push 自动触发。
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

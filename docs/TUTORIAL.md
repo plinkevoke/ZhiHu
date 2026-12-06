@@ -2,7 +2,8 @@
 
 从零启动、完整操作一遍、联调后端、部署上线。全程只需要 Node.js 和一个浏览器。
 
-> 仓库地址：<https://github.com/plinkevoke/ZhiHu>
+> 仓库地址：<https://github.com/plinkevoke/ZhiHu>  
+> 在线 Demo：<https://plinkevoke.github.io/ZhiHu/>（当前为浏览器本地 Mock）
 
 ---
 
@@ -294,6 +295,12 @@ npm run smoke
 
 会检查 health、成功生成、`writeMode`、来源、空指令 400、失败注入 503，共 14 项。
 
+接入真实 Agent 后，用 `SMOKE_EXPECT_MOCK=false` 校验结果不再是 Mock：
+
+```bash
+SMOKE_EXPECT_MOCK=false npm run smoke
+```
+
 ---
 
 ## 7. 修改代码的入口
@@ -343,14 +350,12 @@ API_PORT=3001 npm start
 
 ### GitHub Pages
 
-仓库已带 `.github/workflows/deploy-pages.yml`，但 GitHub 不允许 CI 用默认 token 首次创建 Pages 站点，所以需要手动启用一次：
+在线地址：<https://plinkevoke.github.io/ZhiHu/>（当前为浏览器本地 Mock）。
 
-1. 打开仓库 **Settings → Pages**；
-2. **Source** 选择 **GitHub Actions**；
-3. 打开 **Actions → Deploy demo to GitHub Pages → Run workflow**；
-4. 等待完成，访问 Actions 输出中的 Pages 地址。
+仓库已带 `.github/workflows/deploy-pages.yml`，推送到 `main` 会自动构建并部署，也支持在 **Actions → Deploy demo to GitHub Pages → Run workflow** 手动触发。
 
-启用之后，如果希望每次 push 自动部署，把 workflow 的 `on:` 改回包含 `push: branches: [main]` 即可。
+> 新仓库首次启用 Pages 需要仓库管理员在 **Settings → Pages → Source** 选择 **GitHub Actions**；这是 GitHub 的一次性权限限制，之后的 push 可以自动部署。
+
 
 构建时自动设置仓库子路径，并开启 `VITE_ALLOW_LOCAL_MOCK=true`，所以即使没有后端，公开链接也能完整操作。
 

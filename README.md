@@ -4,7 +4,7 @@
 
 知乎黑客松参赛 Demo。选中一段原文，用自然语言说出修改意图，获得带来源的候选内容，**确认后**才精准写回正文——替换选段，或续写到文末。
 
-仓库：<https://github.com/plinkevoke/ZhiHu> · 第一次使用请看 **[使用教程](docs/TUTORIAL.md)**。
+仓库：<https://github.com/plinkevoke/ZhiHu> · 在线 Demo：<https://plinkevoke.github.io/ZhiHu/>（当前为浏览器本地 Mock） · 第一次使用请看 **[使用教程](docs/TUTORIAL.md)**。
 
 ![知页主界面](docs/assets/overview.png)
 
@@ -220,13 +220,11 @@ BFF 会自动托管 `dist/`，页面和 `/api` 同源，无 CORS 问题。
 
 ### GitHub Pages（纯前端公开演示）
 
-仓库附带 `.github/workflows/deploy-pages.yml`。GitHub Pages 的首次启用需要仓库管理员操作一次：
+在线地址：<https://plinkevoke.github.io/ZhiHu/>（前端使用浏览器本地 Mock，可完整演示）。
 
-1. 打开 **Settings → Pages**；
-2. **Source** 选择 **GitHub Actions**；
-3. 打开 **Actions → Deploy demo to GitHub Pages → Run workflow**。
+推送到 `main` 会自动构建并部署；也可以在 **Actions → Deploy demo to GitHub Pages → Run workflow** 手动触发。
 
-> GitHub 不允许工作流用默认 `GITHUB_TOKEN` 首次创建 Pages 站点，因此没有把「自动启用」写进 CI；启用后可以恢复 `push` 自动部署。
+> 新仓库首次启用 Pages 仍需仓库管理员在 **Settings → Pages → Source** 选择 **GitHub Actions**；GitHub 不允许 CI 用默认 token 首次创建 Pages 站点。
 
 构建时：
 
