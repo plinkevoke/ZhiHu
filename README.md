@@ -4,7 +4,7 @@
 
 知乎黑客松参赛 Demo。选中一段原文，用自然语言说出修改意图，获得带来源的候选内容，**确认后**才精准写回正文——替换选段，或续写到文末。
 
-仓库：<https://github.com/plinkevoke/ZhiHu> · 在线 Demo：<https://plinkevoke.github.io/ZhiHu/>（当前为浏览器本地 Mock） · 第一次使用请看 **[使用教程](docs/TUTORIAL.md)**。
+仓库：<https://github.com/plinkevoke/ZhiHu> · 在线 Demo：<https://plinkevoke.github.io/ZhiHu/>（浏览器本地 Mock） · 公网完整版：<http://124.156.134.223:3001>（真前后端链路） · 第一次使用请看 **[使用教程](docs/TUTORIAL.md)**。
 
 ![知页主界面](docs/assets/overview.png)
 
