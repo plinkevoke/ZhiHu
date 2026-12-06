@@ -1,0 +1,53 @@
+{
+  "name": "zhihu-ai-doc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "知页 · 知乎 AI 协同文档编辑 Demo",
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API -c cyan,green \"vite\" \"node --watch server/index.js\"",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.js",
+    "dev:agent": "node --watch server/agent-service.js",
+    "dev:all": "concurrently -k -n WEB,API,AGENT -c cyan,green,magenta \"vite\" \"node --watch server/index.js\" \"node --watch server/agent-service.js\"",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "check": "tsc -b",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "keywords": [
+    "zhihu",
+    "ai",
+    "editor",
+    "hackathon"
+  ],
+  "author": "Plinkevoke",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plinkevoke/ZhiHu.git"
+  },
+  "homepage": "https://github.com/plinkevoke/ZhiHu#readme",
+  "bugs": {
+    "url": "https://github.com/plinkevoke/ZhiHu/issues"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
