@@ -1,8 +1,8 @@
 name: Deploy demo to GitHub Pages
 
 on:
-  push:
-    branches: [main]
+  # 首次需要在 Settings → Pages 手动启用 GitHub Actions；
+  # 启用后可在 Actions 中一键运行，也可恢复 push 自动触发。
   workflow_dispatch:
 
 permissions:
@@ -37,9 +37,6 @@ jobs:
           fi
           npm run build
       - uses: actions/configure-pages@v5
-        with:
-          # 首次运行时自动启用 Pages，避免 "Get Pages site failed: Not Found"
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
