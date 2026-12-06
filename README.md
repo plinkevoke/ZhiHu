@@ -134,6 +134,7 @@ ZhiHu/
 ├─ scripts/smoke.mjs             # BFF 端到端冒烟测试
 ├─ docs/
 │  ├─ TUTORIAL.md                # 安装 / 操作 / 联调 / 部署教程
+│  ├─ HANDOFF.md                 # 团队协作工作流、边界、进度与待办
 │  ├─ PORTS.md                   # 端口与运行时拓扑
 │  ├─ API.md                     # 前后端接口契约
 │  └─ DEMO_SCRIPT.md             # 3 分钟路演脚本与验收清单
@@ -191,7 +192,7 @@ AGENT_INTERNAL_TOKEN=dev-internal-token
 | **crysis（后端 B）** | 3001 BFF、健康检查、校验、CORS、可切换远程 Agent、生产静态托管 | 文档持久化、服务端 PDF、公网部署、账号与限流 |
 | **产品 / 路演** | 演示脚本、验收清单 | 将 3 分钟脚本翻译为 PPT 与答辩口径 |
 
-前端只需切换环境变量即可联调，不需要改页面。详见 [docs/PORTS.md](docs/PORTS.md) 与 [docs/API.md](docs/API.md)。
+前端只需切换环境变量即可联调，不需要改页面。完整的分支流程、文件修改边界、当前进度与待办见 **[docs/HANDOFF.md](docs/HANDOFF.md)**；端口与接口见 [docs/PORTS.md](docs/PORTS.md) 与 [docs/API.md](docs/API.md)。
 
 ## 演示脚本
 

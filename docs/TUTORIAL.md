@@ -292,7 +292,7 @@ curl -s http://127.0.0.1:3001/api/zhihu-assist \
 npm run smoke
 ```
 
-会检查 health、成功生成、`writeMode`、来源、空指令 400、失败注入 503，共 13 项。
+会检查 health、成功生成、`writeMode`、来源、空指令 400、失败注入 503，共 14 项。
 
 ---
 

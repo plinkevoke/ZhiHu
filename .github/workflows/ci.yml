@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Start BFF
+        run: |
+          node server/index.js > bff.log 2>&1 &
+          for i in {1..15}; do
+            curl -sf http://127.0.0.1:3001/api/health && break
+            sleep 1
+          done
+      - name: API smoke
+        run: npm run smoke
+      - name: BFF log on failure
+        if: failure()
+        run: cat bff.log

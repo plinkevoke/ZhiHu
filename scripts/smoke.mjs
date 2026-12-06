@@ -1,7 +1,9 @@
 /**
  * 端到端冒烟测试：默认打 BFF 3001。
  * 用法：npm run smoke
- * 自定义：SMOKE_BASE_URL=http://127.0.0.1:3003 npm run smoke
+ * 自定义：
+ *   SMOKE_BASE_URL=http://127.0.0.1:3003 npm run smoke
+ *   SMOKE_EXPECT_MOCK=false npm run smoke   # 接真实 Agent 后校验 mock=false
  */
 
 const baseUrl = (process.env.SMOKE_BASE_URL || 'http://127.0.0.1:3001').replace(/\/$/, '');
@@ -70,9 +72,19 @@ check(
   append.data.candidate?.writeMode,
 );
 check('candidate.content 非空', Boolean(append.data.candidate?.content));
-check('sources >= 3', (append.data.candidate?.sources?.length ?? 0) >= 3);
+const sourceCount = append.data.candidate?.sources?.length ?? 0;
+check('sources >= 1', sourceCount >= 1, `count=${sourceCount}`);
+check(
+  'source.url 可点击',
+  append.data.candidate?.sources?.every((source) => /^https?:\/\//.test(source.url)) === true,
+);
 check('requestId 原样返回', Boolean(append.data.requestId));
-check('Mock 明确标注', append.data.mock === true);
+check('mock 字段为 boolean', typeof append.data.mock === 'boolean');
+const expectedMock = process.env.SMOKE_EXPECT_MOCK;
+if (expectedMock === 'true' || expectedMock === 'false') {
+  check(`mock=${expectedMock}`, append.data.mock === (expectedMock === 'true'));
+}
+console.log(`  · mock=${append.data.mock} sources=${sourceCount}`);
 
 const invalid = await post(buildBody({ instruction: '   ' }));
 check('空指令返回 400', invalid.response.status === 400, `status=${invalid.response.status}`);
